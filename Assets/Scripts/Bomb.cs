@@ -3,6 +3,7 @@ using UnityEngine;
 public class Bomb : MonoBehaviour
 {
     public float speed = 1f;
+    private bool isHit = false;
 
     // Update is called once per frame
     void Update()
@@ -18,14 +19,25 @@ public class Bomb : MonoBehaviour
         // if the user hit the bomb with the sword:
         if (other.CompareTag("Sword"))
         {
-            Debug.Log("Pay attention, this was a bomb!");
-            GameManager.Instance.LoseLife();
-            Destroy(gameObject);
+            BombHit();
         }
         // if the bomb touches the TransparentWall, it then disappear and get destroyed
         else if (other.CompareTag("TransparentWall"))
         {
             Destroy(gameObject);
+        }
+    }
+
+    public void BombHit()
+    {
+        // Prevent the same bomb from being processed multiple times, which could otherwise cause the player to lose multiple lives.
+        if (!isHit)
+        {
+            isHit = true;
+
+            Debug.Log("Pay attention, this was a bomb!");
+            Destroy(gameObject);
+            GameManager.Instance.LoseLife();
         }
     }
 }

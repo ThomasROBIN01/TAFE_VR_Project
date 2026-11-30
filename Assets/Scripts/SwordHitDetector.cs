@@ -87,6 +87,21 @@ public class SwordHitDetector : MonoBehaviour
                 {
                     // Log the name of the object that was hit by the BoxCast:
                     Debug.Log("A katana hits: " + hit.collider.name);
+
+                    // Check whether the detected collider has a Target component.
+                    // If found, retrieve the component and call its TargetHit() method to handle the consequences of hitting a target.
+                    if (hit.collider.TryGetComponent<Target>(out Target target))
+                    {
+                        // Register the hit using the target's existing hit detection logic.
+                        target.TargetHit();
+                    }
+
+                    // Otherwise, check whether the detected collider has a Bomb component and call its BombHit() method to handle the consequences of hitting a bomb.
+                    else if (hit.collider.TryGetComponent<Bomb>(out Bomb bomb))
+                    {
+                        // Register the hit using the bomb's existing hit detection logic.
+                        bomb.BombHit();
+                    }
                 }
             }
             

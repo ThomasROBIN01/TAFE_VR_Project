@@ -33,9 +33,10 @@ public class Target : MonoBehaviour
         // A safeguard to avoid increasing points twice if the sword gets back into the target before it's destroyed
         if (!isHit)
         {
+            isHit = true;
+
             Destroy(gameObject);
             GameManager.Instance.UpdateScore(1);
-            isHit = true;
         }
     }
 }
